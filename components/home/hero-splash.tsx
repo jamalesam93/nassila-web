@@ -66,12 +66,12 @@ export function HeroSplash() {
             </svg>
           ) : null}
           {/* Soft paper veil on the copy side so typography always stays razor-legible */}
-          <div className="absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-background via-background/92 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-background via-background/95 to-transparent" />
         </div>
       </motion.div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-28">
-        <div className="max-w-xl">
+        <div className="max-w-lg">
           <p className="inline-flex items-center gap-2 rounded-md border border-border bg-card/85 px-2.5 py-1 font-mono text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--verdict-pass))]" />
             <span className="ltr-isolate">v{CURRENT_RELEASE.version}</span>

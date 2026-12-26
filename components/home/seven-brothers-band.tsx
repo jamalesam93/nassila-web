@@ -33,8 +33,16 @@ export function SevenBrothersBand() {
           </p>
         </div>
 
-        {/* Bespoke 21:9 Obsidian Frieze — always visible immediately on SSR, with warm spotlight on hover */}
-        <div className="relative mx-auto mt-10 aspect-[21/9] w-full overflow-hidden rounded-xl">
+        {/* Bespoke 21:9 Obsidian Frieze — always visible immediately on SSR, feathered cleanly into #0f1217 */}
+        <div
+          className="relative mx-auto mt-10 aspect-[21/9] w-full overflow-hidden rounded-xl"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+          }}
+        >
           <Image
             src="/media/art/seven-brothers-frieze.jpg"
             alt={t('friezeTitle')}

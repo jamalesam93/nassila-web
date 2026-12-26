@@ -10,9 +10,9 @@ Nassila's **Ouroboros** architecture uses seven **worker codenames** — each a 
 
 | Worker | Arabic | Loop stage | End-state role | Current status |
 |--------|--------|------------|----------------|----------------|
-| **Maktab** | مكتب | Ingest | Manuscript upload and segmentation | **Live (3.0.0 Native Rust)** — `maktab-core` DOCX/PDF, `hayro` rasterizer, and Apache-2.0 Waraqa OCR (~25.8 MB Base + on-demand +171 MB Layout & Tables) |
-| **Masdar** | مصدر | Sources | Cited-paper text (OA PDF + user attach) | OA PDF grounding (**1.2.0**) + per-ref attach (**1.3.0**) |
-| **Sanad** | سند | Ground | Passage vs source excerpt → verdicts | **Live** — L3 when Passage grounding enabled |
+| **Maktab** | مكتب | Ingest | Manuscript upload and segmentation | **Live (3.0.2 Native Rust)** — `maktab-core` DOCX/PDF, `maktab-cite` exact UTF-16 spans, `maktab-embed` retrieval, `hayro` rasterizer, and Apache-2.0 Waraqa OCR |
+| **Masdar** | مصدر | Sources | Cited-paper text (OA PDF + user attach) | OA PDF grounding (**1.2.0**) + per-ref & folder-scan attach (**1.10.0**) |
+| **Sanad** | سند | Ground | Passage vs source excerpt → verdicts | **Live (3.0.3 Managed Local AI)** — one-click bilingual EN + AR L3 grounding (`DKL-5.6G`) |
 | **Shahid** | شاهد | Evidence | Tables and figures as evidence | **Live** — table and figure evidence extraction (**2.0.0**) |
 | **Raqim** | رقيم | Records | Import, verify L1/L2, export (citeproc) | **Live** — Bibliography mode + loop feed |
 | **Tasnif** | تصنيف | Risk | Dedupe, predatory flags, issue triage | **Live** — inline in loop + Bibliography |

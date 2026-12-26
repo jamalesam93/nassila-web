@@ -11,7 +11,7 @@ Local models power **AI-assisted** passage checks. They do not replace L1/L2 reg
 </Callout>
 
 <Callout variant="info" title="App version ≠ Sanad checkpoint">
-**Nassila 3.0.0** (app release) is separate from **Sanad 7B** (model checkpoint). **FT** = **full-text** checkpoint label — not your app semver. Current Hub tier: **FT-7L / v131** (bilingual English & Arabic). Maktab OCR weights (**Waraqa**, Apache-2.0 ~25.8 MB Base pack + optional on-demand +171 MB Layout & Tables pack) are a separate Settings download and are not this model.
+**Nassila 3.0.3** (app release) is separate from **Sanad 7B** (model checkpoint). **FT** = **full-text** checkpoint label — not your app semver. Current Hub tier: **FT-7L / v131** (bilingual English & Arabic). Maktab OCR weights (**Waraqa**, Apache-2.0 ~25.8 MB Base pack + optional on-demand +171 MB Layout & Tables pack) and **EmbeddingGemma (`Q8_0`, ~318 MB)** are separate optional downloads in Settings.
 </Callout>
 
 ## Sanad model (sole tier)
@@ -36,13 +36,21 @@ Three GGUFs (**`DKL-5.6G` / `Q8_0` / `BF16`**) share the same FT-7L trunk. **`DK
 
 Switch from the **Sanad bar** tier chip or **Settings → Passage grounding**.
 
-## Runners
+## Runners & Managed Local AI (v3.0.3+)
 
-Sanad talks to any **OpenAI-compatible** `/v1/chat/completions` endpoint:
+As of **Nassila 3.0.3**, you no longer need to install `llama.cpp` or manage ports manually. Under **Settings → Local Models → Managed local AI**, Nassila can download and run everything on your machine with one click (resumable downloads into `~/.nassila/ai-runtime/`):
+
+- **Local inference engine:** pinned `llama.cpp` (`b13723`, Vulkan GPU or CPU fallback)
+- **Sanad 7B (`DKL-5.6G`):** runs on your GPU (`~5.6 GB VRAM`) for bilingual EN + AR claim grounding
+- **EmbeddingGemma (`Q8_0`):** runs on **CPU (`~380 MB RAM`, `0 MB VRAM`)** via Dual-Process Split so 8 GB GPUs never collide
+- **Zero orphan processes:** both servers bind free ephemeral loopback ports (`127.0.0.1`) and stop automatically when Nassila closes
+
+Advanced users can still connect any external **OpenAI-compatible** `/v1/chat/completions` endpoint:
 
 | Runner | Default base URL |
 |--------|------------------|
-| llama.cpp | `http://localhost:8080` |
+| Managed by Nassila (recommended) | Auto-assigned `127.0.0.1` loopback |
+| External llama.cpp | `http://localhost:8080` |
 | vLLM | Your server URL |
 | Custom | User-defined |
 
@@ -58,9 +66,9 @@ Sanad grounds against **full-text source excerpts**. **Masdar** adds open-access
 
 ## Distribution policy
 
-- **Bring your own GGUF** for `llama.cpp` (requires a build `>= b13432` with `k2-horizon` support)
-- No automatic download of model weights without your action
-- Cloud API preset optional — you supply endpoint and credentials
+- **One-click Managed Local AI (v3.0.3+):** Nassila downloads `llama.cpp`, Sanad 7B (`DKL-5.6G`), and EmbeddingGemma (`Q8_0`) **only when you click Install** in Settings — never silently in the background.
+- **Bring your own GGUF (advanced):** External `llama.cpp` (`>= b13432` with `k2-horizon` support) and `vLLM` endpoints remain fully supported.
+- **Cloud API optional:** You supply your own endpoint and credentials — never a cloud default.
 
 ## Future
 

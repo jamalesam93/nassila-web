@@ -8,7 +8,7 @@ This page lists **user-visible** planned work and known gaps. It does not cover 
 
 ## Current release
 
-**Nassila 3.0.0 · Nassila Native** — Native Windows Tauri v2 desktop app with vendored Rust `maktab-core` (structured DOCX/PDF ingest, pure-Rust `hayro` rasterization, Apache-2.0 **Waraqa** OCR with ~25.8 MB Base pack & optional on-demand +171 MB Layout & Tables pack, optional local `Q8_0` EmbeddingGemma-2 retrieval), Editorial Studio UI redesign, built-in **Check for Updates**, and a `33 MB` standalone executable. Builds on **2.2.0 · Sanad Arabic** (`nassila-sanad-7b`, `DKL-5.6G` recommended default for 8 GB+ VRAM). See [Changelog](/changelog).
+**Nassila 3.0.3 · Zero-Setup Local AI & In-App Updates** — Built on **3.0.0 Nassila Native** (Windows Tauri v2 + vendored Rust `maktab-core` with DOCX/PDF, `hayro` rasterization, Apache-2.0 Waraqa OCR, native `maktab-cite` UTF-16 spans, and `maktab-embed` retrieval). Adds **one-click Managed Local AI** (`llama.cpp` + bilingual Sanad 7B `DKL-5.6G` + CPU EmbeddingGemma Dual-Process Split), **Ed25519-signed in-app updates** for NSIS/MSI installs, and clean Markdown release notes inside **About Nassila**. See [Changelog](/changelog).
 
 ## Release train (planned)
 
@@ -16,15 +16,15 @@ App versions use **worker-themed codenames**. Suggested near-term cuts (not date
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **3.1.0** | **Masdar Auto** | Auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2 |
+| **3.1.0** | **Masdar Auto + Bibliography Redesign** | Redesigned one-click Bibliography Studio flow paired with auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2 |
 
-**Recommended cut order:** **3.0.0 Nassila Native** (shipped) → **3.1.0 Masdar Auto** → **3.2.0 Tasnif Risk** → **3.3.0 Projects Ledger** → **3.4.0 Ouroboros**.
+**Recommended cut order:** **3.0.3 Zero-Setup Local AI** (shipped) → **3.1.0 Masdar Auto + Bibliography Redesign** → **3.2.0 Tasnif Risk** → **3.3.0 Projects Ledger** → **3.4.0 Ouroboros**.
 
-> **Nassila 3.0.0 Native** and **Sanad 7B (FT-7L, EN + AR)** are live — zero Electron or Chromium bundle.
+> **Nassila 3.0.3 Native**, **Managed Local AI**, and **Sanad 7B (FT-7L, EN + AR)** are live — zero Electron or Chromium bundle.
 
-### 3.1.0 — Masdar Auto
+### 3.1.0 — Masdar Auto + Bibliography Redesign
 
-- Automatic cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve built natively on Tauri v2 + `maktab-core`.
+- Redesigned one-click Bibliography Studio flow alongside automatic cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve built natively on Tauri v2 + `maktab-core`.
 
 ## Longer horizon (3.1.0–5.0.0)
 
@@ -32,10 +32,10 @@ Direction, not a promise — versions and scope can move when we cut.
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **3.1.0** | **Masdar Auto** | Auto cited-PDF ingest; library proxy prefixes; page provenance; Zenodo/GitHub Resolve |
+| **3.1.0** | **Masdar Auto + Bibliography Redesign** | One-click Bibliography Studio redesign; auto cited-PDF ingest; library proxy prefixes; page provenance; Zenodo/GitHub Resolve |
 | **3.2.0** | **Tasnif Risk** | Retraction/correction flags; preprint→published version; predatory-list cadence |
 | **3.3.0** | **Projects Ledger** | Action log; New Session; autosave; first-run checklist |
-| **3.4.0** | **Ouroboros** | Closed repair→re-audit loop; crash recovery; signed installers & auto-update |
+| **3.4.0** | **Ouroboros** | Closed repair→re-audit loop; crash recovery |
 | **3.5.0** | **Sharh Explain** | Richer explanations + annotated evidence export |
 | **3.6.0** | **Raqim Signals** | Webpage metadata and grey-web typing assistance (confirm before apply) |
 | **3.7.0** | **Sanad Bilingual** | English–Arabic mixed manuscripts; stronger EN and AR grounding |
@@ -48,6 +48,9 @@ Direction, not a promise — versions and scope can move when we cut.
 
 | Version | Codename | Highlight |
 |---------|----------|-----------|
+| **3.0.3** | **Zero-Setup Local AI & In-App Updates** | One-click managed local AI (`llama.cpp` Vulkan/CPU, Sanad 7B `DKL-5.6G`, CPU EmbeddingGemma Dual-Process Split, Windows Job Object cleanup); Ed25519-signed in-app NSIS/MSI updates; formatted Markdown release notes |
+| **3.0.2** | **Native Intelligence Wiring & Codebase Hardening** | End-to-end Rust `maktab-cite` (`DocumentIr`, exact UTF-16 spans) & optional local `maktab-embed`; −8,000+ redundant lines; 6 live 8-manuscript EN/AR accuracy fixes |
+| **3.0.1** | **Native Stability & Audit Accuracy** | 28 real-world EN/AR audit & UI fixes: working Document Outline jump/highlight, async non-blocking Rust IPC, Nassila 2.x settings migration, Arabic validation localization |
 | **3.0.0** | **Nassila Native** | Native Tauri v2 + vendored Rust `maktab-core` (DOCX/PDF, `hayro` rasterizer, Apache-2.0 Waraqa OCR with ~25.8 MB Base & on-demand +171 MB Layout+Tables pack); Editorial Studio UI redesign; Check for Updates; `33 MB` standalone exe |
 | **2.2.0** | **Sanad Arabic** | Bilingual EN + AR L3 grounding on Sanad 7B (`DKL-5.6G` default, 8 GB+ VRAM); `llama.cpp` (`:8080`) preset + legacy migration; Arabic-Indic digit parity |
 | **2.1.2** | **Arabic localization & security hardening** | Comprehensive Arabic translation audit; CLDR 6-form plurals; 0 vulnerabilities; Electron 42 & PDF.js 6; worker cleanup |
@@ -72,11 +75,11 @@ Direction, not a promise — versions and scope can move when we cut.
 
 ## Worker maturity
 
-| Worker | Today (3.0.0) | Target |
+| Worker | Today (3.0.3) | Target |
 |--------|---------------|--------|
-| **Raqim** | L1/L2, Resolve, statute, web gray lit; Wayback gating; confirm-before-apply | Signals assistance **3.6.0** |
-| **Sanad** | Live — bilingual EN + AR L3 on **Sanad 7B** (`DKL-5.6G` default, 8 GB+ VRAM) over `llama.cpp` | EN+AR mixed-script **3.7.0** |
-| **Maktab** | **Live (Native Rust)** — `maktab-core` DOCX/PDF, `hayro` rasterizer, Waraqa Apache-2.0 OCR (~25.8 MB Base + on-demand +171 MB Layout+Tables), optional local `Q8_0` EmbeddingGemma-2 | Cross-platform parity **4.0.0** |
+| **Raqim** | L1/L2, Resolve, statute, web gray lit; Wayback gating; confirm-before-apply | Bibliography Studio redesign **3.1.0**; Signals **3.6.0** |
+| **Sanad** | **Live (Zero-Setup Managed AI)** — one-click bilingual EN + AR L3 on **Sanad 7B (`DKL-5.6G`)** via Nassila-managed or external `llama.cpp` | EN+AR mixed-script **3.7.0** |
+| **Maktab** | **Live (Native Rust)** — `maktab-core` DOCX/PDF, `maktab-cite` UTF-16 spans, `hayro`, Waraqa Apache-2.0 OCR, CPU-split EmbeddingGemma retrieval | Cross-platform parity **4.0.0** |
 | **Masdar** | OA PDF + per-ref attach; papers dedupe/folder attach | Auto cited-PDF ingest → **3.1.0** |
 | **Tasnif / Sharh** | Inline deterministic; Sharh-lite summary (+ dedupe outcome line) | Risk signals **3.2.0**; richer explanations **3.5.0** |
 | **Shahid** | Live — tables & figures multimodal evidence | Full vision → **4.2** |

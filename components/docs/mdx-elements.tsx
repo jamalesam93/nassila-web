@@ -16,11 +16,11 @@ export const mdxComponents: MDXComponents = {
   Tabs,
   Tab,
   h1: (props) => (
-    <h1 className="mb-4 mt-8 text-3xl font-semibold tracking-tight first:mt-0 scroll-mt-24" {...props} />
+    <h1 className="font-citation mb-4 mt-8 text-3xl font-semibold tracking-tight first:mt-0 scroll-mt-24 sm:text-4xl" {...props} />
   ),
   h2: (props) => (
     <h2
-      className="mb-3 mt-10 scroll-mt-24 border-b border-border pb-2 text-xl font-semibold tracking-tight"
+      className="font-citation mb-3 mt-10 scroll-mt-24 border-b border-border pb-2 text-2xl font-semibold tracking-tight"
       {...props}
     />
   ),
@@ -42,7 +42,7 @@ export const mdxComponents: MDXComponents = {
     const hrefString = typeof href === 'string' ? href : ''
     if (hrefString.startsWith('/')) {
       return (
-        <Link href={hrefString as any} className="font-medium text-primary underline-offset-2 hover:underline" {...props}>
+        <Link href={hrefString as never} className="font-medium text-primary underline-offset-2 hover:underline" {...props}>
           {children}
         </Link>
       )
@@ -80,7 +80,7 @@ export const mdxComponents: MDXComponents = {
   tbody: (props) => <tbody {...props} />,
   tr: (props) => <tr className="border-b border-border last:border-b-0" {...props} />,
   th: (props) => (
-    <th className="border border-border px-3 py-2 text-start font-medium text-foreground" {...props} />
+    <th className="whitespace-nowrap border border-border px-3 py-2 text-start font-medium text-foreground" {...props} />
   ),
   td: (props) => (
     <td className="border border-border px-3 py-2 text-muted-foreground align-top" {...props} />

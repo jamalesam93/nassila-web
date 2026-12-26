@@ -4,10 +4,10 @@ import { Link } from '@/i18n/navigation'
 
 const components = {
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h1 className="mb-4 mt-8 text-3xl font-semibold tracking-tight first:mt-0" {...props} />
+    <h1 className="font-citation mb-4 mt-8 text-3xl font-semibold tracking-tight first:mt-0 sm:text-4xl" {...props} />
   ),
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2 className="mb-3 mt-8 border-b border-border pb-2 text-xl font-semibold" {...props} />
+    <h2 className="font-citation mb-3 mt-8 border-b border-border pb-2 text-2xl font-semibold" {...props} />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3 className="mb-2 mt-6 text-lg font-semibold" {...props} />
@@ -26,7 +26,7 @@ const components = {
     const hrefString = typeof href === 'string' ? href : ''
     if (hrefString.startsWith('/')) {
       return (
-        <Link href={hrefString as any} className="text-primary underline-offset-2 hover:underline">
+        <Link href={hrefString as never} className="text-primary underline-offset-2 hover:underline">
           {children}
         </Link>
       )
