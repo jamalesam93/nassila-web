@@ -40,17 +40,3 @@
   transform-origin: center;
   animation: medallion-breath 2.8s ease-in-out infinite;
 }
-
-/* Seamless Light/Dark artwork crossfade helpers */
-.art-light-only {
-  opacity: 1;
-}
-.art-dark-only {
-  opacity: 0;
-}
-.dark .art-light-only {
-  opacity: 0;
-}
-.dark .art-dark-only {
-  opacity: 1;
-}

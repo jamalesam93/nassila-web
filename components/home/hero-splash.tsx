@@ -38,7 +38,7 @@ export function HeroSplash() {
             fill
             priority
             sizes="1440px"
-            className="art-light-only object-cover object-right transition-opacity duration-500"
+            className="block dark:hidden object-cover object-right"
           />
           <Image
             src="/media/art/hero-splash-dark.jpg"
@@ -46,7 +46,7 @@ export function HeroSplash() {
             fill
             priority
             sizes="1440px"
-            className="art-dark-only object-cover object-right transition-opacity duration-500"
+            className="hidden dark:block object-cover object-right"
           />
           {/* Subtle animated ink droplet traveling along the engraved terracotta thread */}
           {!reduceMotion ? (
@@ -71,12 +71,7 @@ export function HeroSplash() {
       </motion.div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-28">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl"
-        >
+        <div className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-md border border-border bg-card/85 px-2.5 py-1 font-mono text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--verdict-pass))]" />
             <span className="ltr-isolate">v{CURRENT_RELEASE.version}</span>
@@ -108,7 +103,7 @@ export function HeroSplash() {
           </div>
 
           <p className="mt-5 font-mono text-xs text-muted-foreground">{t('heroFootnote')}</p>
-        </motion.div>
+        </div>
 
         {/* Mobile / tablet clean framed splash below copy */}
         <div className="mt-10 overflow-hidden rounded-xl border border-border bg-background lg:hidden">
@@ -119,7 +114,7 @@ export function HeroSplash() {
               fill
               priority
               sizes="100vw"
-              className="art-light-only object-cover object-center transition-opacity duration-500"
+              className="block dark:hidden object-cover object-center"
             />
             <Image
               src="/media/art/hero-splash-dark.jpg"
@@ -127,7 +122,7 @@ export function HeroSplash() {
               fill
               priority
               sizes="100vw"
-              className="art-dark-only object-cover object-center transition-opacity duration-500"
+              className="hidden dark:block object-cover object-center"
             />
           </div>
         </div>

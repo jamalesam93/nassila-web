@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
@@ -20,7 +19,6 @@ export function SevenBrothersBand() {
   const t = useTranslations('brothers')
   const locale = useLocale()
   const isAr = locale === 'ar'
-  const reduceMotion = useReducedMotion()
   const [hovered, setHovered] = useState<number | null>(5) // Gently highlight Sanad by default
 
   return (
@@ -35,14 +33,8 @@ export function SevenBrothersBand() {
           </p>
         </div>
 
-        {/* Scroll-revealed bespoke 21:9 Obsidian Frieze with warm spotlight on hover */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto mt-10 aspect-[21/9] w-full overflow-hidden rounded-xl"
-        >
+        {/* Bespoke 21:9 Obsidian Frieze — always visible immediately on SSR, with warm spotlight on hover */}
+        <div className="relative mx-auto mt-10 aspect-[21/9] w-full overflow-hidden rounded-xl">
           <Image
             src="/media/art/seven-brothers-frieze.jpg"
             alt={t('friezeTitle')}
@@ -75,7 +67,7 @@ export function SevenBrothersBand() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Aligned Bilingual Labels Under the 7 Engraved Motifs */}
         <div

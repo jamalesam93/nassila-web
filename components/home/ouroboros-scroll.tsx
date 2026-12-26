@@ -89,14 +89,14 @@ export function OuroborosScroll() {
               alt={home('loopTitle')}
               fill
               sizes="(max-width: 640px) 100vw, 540px"
-              className="art-light-only select-none object-contain transition-opacity duration-500"
+              className="block dark:hidden select-none object-contain"
             />
             <Image
               src="/media/art/ouroboros-ring-dark.jpg"
               alt={home('loopTitle')}
               fill
               sizes="(max-width: 640px) 100vw, 540px"
-              className="art-dark-only select-none object-contain transition-opacity duration-500"
+              className="hidden dark:block select-none object-contain"
             />
           </div>
 
@@ -184,14 +184,14 @@ export function OuroborosScroll() {
           </svg>
 
           {/* Serene Breathing Center Sanctuary */}
-          <div className="pointer-events-none absolute inset-[24%] flex flex-col items-center justify-center rounded-full px-4 text-center">
-            <AnimatePresence mode="wait">
+          <div className="pointer-events-none absolute inset-[24%] z-20 flex flex-col items-center justify-center rounded-full px-4 text-center">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={`${current.key}-${locale}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-2"
               >
                 <p className="font-mono text-xs text-primary">

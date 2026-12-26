@@ -1,6 +1,5 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
@@ -16,7 +15,6 @@ const PILLARS = [
 export function FeatureStrip() {
   const t = useTranslations('features')
   const home = useTranslations('home')
-  const reduceMotion = useReducedMotion()
 
   return (
     <section className="py-20">
@@ -37,13 +35,9 @@ export function FeatureStrip() {
         </div>
 
         <div className="mt-10 divide-y divide-border border-b border-border">
-          {PILLARS.map((item, idx) => (
-            <motion.div
+          {PILLARS.map((item) => (
+            <div
               key={item.key}
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
               className="grid gap-4 py-7 sm:grid-cols-12 sm:items-baseline"
             >
               <div className="flex items-baseline gap-3 sm:col-span-4">
@@ -58,7 +52,7 @@ export function FeatureStrip() {
               <div className="font-mono text-xs text-muted-foreground sm:col-span-2 sm:text-end">
                 {item.tag}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
