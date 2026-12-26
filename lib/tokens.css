@@ -27,7 +27,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
   --font-sans: var(--font-ibm-plex), var(--font-ibm-plex-arabic), "Segoe UI", sans-serif;
-  --font-serif: var(--font-source-serif), var(--font-ibm-plex-arabic), Georgia, serif;
+  --font-serif: var(--font-eb-garamond), var(--font-amiri), var(--font-ibm-plex-arabic), serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
@@ -97,12 +97,24 @@
   }
 
   .font-prose {
-    font-family: var(--font-serif);
+    font-family: var(--font-eb-garamond), var(--font-amiri), var(--font-ibm-plex-arabic), serif;
     max-width: 75ch;
   }
 
   .font-citation {
-    font-family: var(--font-serif);
+    font-family: var(--font-eb-garamond), var(--font-amiri), var(--font-ibm-plex-arabic), serif;
+  }
+
+  html[lang="ar"] .font-prose,
+  html[lang="ar"] .font-citation,
+  html[dir="rtl"] .font-prose,
+  html[dir="rtl"] .font-citation {
+    font-family: var(--font-amiri), var(--font-eb-garamond), var(--font-ibm-plex-arabic), serif;
+    line-height: 1.5;
+  }
+
+  .font-arabic-display {
+    font-family: var(--font-amiri), var(--font-ibm-plex-arabic), serif;
   }
 
   .ltr-isolate {

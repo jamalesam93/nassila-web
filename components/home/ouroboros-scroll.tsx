@@ -197,9 +197,13 @@ export function OuroborosScroll() {
                 <p className="font-mono text-xs text-primary">
                   {current.num} · {brothers(`${current.key}.stage`)}
                 </p>
-                <h3 className="font-citation text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                  {isAr ? current.ar : current.en}
-                  <span className="ms-2 text-lg font-normal text-muted-foreground">
+                <h3 className="font-citation text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  {isAr ? (
+                    <span className="font-arabic-display font-bold">{current.ar}</span>
+                  ) : (
+                    <span>{current.en}</span>
+                  )}
+                  <span className={`ms-2.5 text-xl font-normal text-muted-foreground ${isAr ? '' : 'font-arabic-display'}`}>
                     {isAr ? current.en : current.ar}
                   </span>
                 </h3>

@@ -32,7 +32,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="font-semibold tracking-tight text-foreground">
+        <Link href="/" className="font-citation text-xl font-semibold tracking-tight text-foreground">
           Nassila
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-muted-foreground md:flex">

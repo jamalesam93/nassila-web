@@ -1,4 +1,4 @@
-import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Source_Serif_4 } from 'next/font/google'
+import { Amiri, EB_Garamond, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { cookies } from 'next/headers'
@@ -23,10 +23,16 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   weight: ['400', '500', '600'],
 })
 
-const sourceSerif = Source_Serif_4({
+const ebGaramond = EB_Garamond({
   subsets: ['latin'],
-  variable: '--font-source-serif',
-  weight: ['400', '600'],
+  variable: '--font-eb-garamond',
+  weight: ['400', '500', '600', '700'],
+})
+
+const amiri = Amiri({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-amiri',
+  weight: ['400', '700'],
 })
 
 type Props = {
@@ -78,7 +84,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${sourceSerif.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
+      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${ebGaramond.variable} ${amiri.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
       suppressHydrationWarning
     >
       <body

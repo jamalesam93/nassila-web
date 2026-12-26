@@ -96,10 +96,10 @@ export function SevenBrothersBand() {
                     : 'border-[#252932] bg-transparent text-[#A7A196] hover:border-[#3A404D] hover:text-[#F3EFE6]'
                 }`}
               >
-                <div className="font-citation text-sm font-semibold">
+                <div className={`font-citation text-base font-semibold ${isAr ? 'font-arabic-display font-bold' : ''}`}>
                   {isAr ? b.ar : b.en}
                 </div>
-                <div className="mt-0.5 text-[11px] opacity-75">
+                <div className={`mt-0.5 text-xs opacity-75 ${isAr ? '' : 'font-arabic-display'}`}>
                   {isAr ? b.en : b.ar}
                 </div>
               </button>

@@ -84,7 +84,7 @@ export function HeroSplash() {
             <span>{t('heroBadge')}</span>
           </p>
 
-          <h1 className="font-citation mt-5 text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-citation mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl">
             {t('heroTagline')}
           </h1>
 
