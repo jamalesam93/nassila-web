@@ -1,13 +1,16 @@
 'use client'
 
+import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { LocaleSwitcher } from './locale-switcher'
 import { ThemeToggle } from './theme-toggle'
 import { useState, useCallback, useEffect } from 'react'
 
 export function SiteHeader() {
   const t = useTranslations('nav')
+  const locale = useLocale()
+  const isAr = locale === 'ar'
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -32,8 +35,23 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="font-citation text-xl font-semibold tracking-tight text-foreground">
-          Nassila
+        <Link href="/" className="group inline-flex items-center gap-2.5 text-foreground">
+          <Image
+            src="/media/art/nassila-mark.png"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-md shadow-xs"
+          />
+          {isAr ? (
+            <span className="font-calligraphy-ar text-2xl font-bold leading-none text-foreground">
+              ناسيلا
+            </span>
+          ) : (
+            <span className="font-citation text-2xl font-semibold leading-none tracking-tight text-foreground">
+              <span className="italic text-primary">N</span>assila
+            </span>
+          )}
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-muted-foreground md:flex">
           {links.map((item) => (

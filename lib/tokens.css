@@ -118,6 +118,10 @@
     font-family: var(--font-amiri), var(--font-ibm-plex-arabic), serif;
   }
 
+  .font-calligraphy-ar {
+    font-family: var(--font-aref-ruqaa), var(--font-amiri), serif;
+  }
+
   .ltr-isolate {
     direction: ltr;
     unicode-bidi: isolate;

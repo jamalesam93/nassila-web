@@ -1,4 +1,4 @@
-import { Amiri, EB_Garamond, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Amiri, Aref_Ruqaa, EB_Garamond, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { cookies } from 'next/headers'
@@ -32,6 +32,12 @@ const ebGaramond = EB_Garamond({
 const amiri = Amiri({
   subsets: ['arabic', 'latin'],
   variable: '--font-amiri',
+  weight: ['400', '700'],
+})
+
+const arefRuqaa = Aref_Ruqaa({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-aref-ruqaa',
   weight: ['400', '700'],
 })
 
@@ -84,7 +90,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${ebGaramond.variable} ${amiri.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
+      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${ebGaramond.variable} ${amiri.variable} ${arefRuqaa.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
       suppressHydrationWarning
     >
       <body
