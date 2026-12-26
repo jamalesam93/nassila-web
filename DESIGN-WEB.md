@@ -1,23 +1,21 @@
 # Nassila website — design checklist
 
-Extends [Nassila DESIGN.md](https://github.com/gsakkaf93/Nassila/blob/main/docs/DESIGN.md) Impeccable bans to the public site.
+Extends [Nassila DESIGN.md](https://github.com/gsakkaf93/Nassila/blob/main/docs/DESIGN.md) Impeccable discipline to the public site.
 
 ## Ship
 
-- IBM Plex Sans + Source Serif 4 + app teal palette (`lib/tokens.css`)
-- Real product media (banner, app chrome frames) — no stock illustrations
-- Asymmetric layouts; citation samples in serif
-- Subtle motion; `prefers-reduced-motion` honored
-- Bilingual EN/AR with native RTL
-- Ouroboros diagram: **hero-scale** elliptic orbit; stage hues from Nassila semantics (teal, audit green, warn amber) — not decorative micro-graphics beside a duplicate list
+- **Editorial Studio palette (1:1 desktop parity):** Warm Alabaster (`#FAF7F0`) + Terracotta (`#BA4A1C`) in light mode; Deep Obsidian (`#101216`) + Warm Copper (`#E8834E`) in dark mode (`lib/tokens.css`)
+- **Typography:** IBM Plex Sans + IBM Plex Sans Arabic + Source Serif 4 (citations & display headings) + monospace for DOIs and versions
+- **Original press-engraving artwork (`public/media/art/`):** Bespoke Hero Splash, 7-medallion Calligraphy-Nib Ouroboros (matched Light + Dark renders), and the Obsidian Seven Brothers Frieze
+- **Quiet, purposeful motion (`motion` v12 + SVG overlays):** Tracing ink pulse on the hero thread, illuminated medallion trace on the 7-brother Ouroboros, scroll-drawn frieze reveal — `prefers-reduced-motion` always honored
+- **Bilingual EN/AR with native RTL:** Every illustration, hotspot, and section mirrors cleanly in Arabic
 
 ## Reject before merge
 
-- Purple/blue gradient heroes, glassmorphism, neon glows
+- Purple/blue gradient heroes, glassmorphism, neon glows, cyberpunk tropes
+- Cluttered SaaS metric boxes, orbiting gadget tickers, or duplicate icon-card grids
 - Inter/Arial/system-ui as the entire identity
-- Identical icon + heading + blurb card grids
-- Hero metrics (big number + small label)
 - Uppercase tracked section eyebrows
-- "Powered by AI" copy, sparkle icons, chat mockups
+- "Powered by AI" copy, sparkle icons, fake chat mockups
 - Stock photos of researchers at laptops
-- Default Starlight/Docusaurus/shadcn marketing templates
+- Stale Electron / v1.8 copy or outdated screenshots

@@ -1,3 +1,25 @@
+## [3.0.3] — 2026-12-26 · Zero-Setup Local AI & In-App Updates
+
+### Added
+
+- **One-click managed local AI runtime.** Settings → Local Models now downloads and runs `llama.cpp` (Vulkan GPU / CPU), bilingual **Sanad 7B (`DKL-5.6G`)**, and **EmbeddingGemma (`Q8_0`)** automatically with resumable downloads, Dual-Process Split (CPU embeddings + GPU Sanad so 8 GB GPUs never collide), ephemeral loopback ports, and automatic shutdown when you close Nassila.
+- **Ed25519-signed in-app updates (NSIS & MSI).** Check for updates and install directly inside **About Nassila** with a live progress bar and cryptographic signature verification (portable builds retain a direct release-page link).
+- **Formatted Markdown release notes.** Release notes inside **About Nassila** now render headings, bold text, inline code, bullet lists, and links cleanly without text clipping.
+
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
+
+## [3.0.2] — 2026-12-26 · Native Intelligence Wiring & Codebase Hardening
+
+### Added
+
+- **End-to-end native Rust `maktab-cite` & optional local `maktab-embed`.** DOCX, PDF, and plain-text ingestion now produces exact Rust UTF-16 citation spans and live Document Outline headings, paired with optional loopback-only local EmbeddingGemma retrieval for heading classification, cross-script citation matching, and hybrid excerpt retrieval.
+
+### Fixed
+
+- **8-manuscript EN/AR audit accuracy fixes.** Fixed numeric `ref-N` matching in Sanad L3 claim filtering, Vancouver short page-range normalization (`1404–12` → `1404–1412`), heading re-analysis after semantic classification, Arabic `لائحة المصادر والمراجع` + numbered subheadings, PRISMA TextBox skipping + detached `[N]` PDF markers, and front-matter author `<sup>1</sup>` suppression.
+
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
+
 ## [3.0.1] — 2026-12-26 · Native Stability & Audit Accuracy
 
 ### Fixed

@@ -1,9 +1,9 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '3.0.1',
-  codenameEn: 'Native Stability & Audit Accuracy',
-  codenameAr: 'استقرار الأصيلة ودقة التدقيق',
+  version: '3.0.3',
+  codenameEn: 'Zero-Setup Local AI & In-App Updates',
+  codenameAr: 'الذكاء المحلي المُدار والتحديث التلقائي',
   date: '2026-12-26',
   workers: {
     maktabOcr: 'live',
@@ -45,6 +45,26 @@ export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.0.3',
+    codenameEn: 'Zero-Setup Local AI & In-App Updates',
+    codenameAr: 'الذكاء المحلي المُدار والتحديث التلقائي',
+    status: 'shipped',
+    summaryEn:
+      'One-click managed local AI runtime (resumable downloads for llama.cpp Vulkan/CPU, bilingual Sanad 7B DKL-5.6G, and EmbeddingGemma Q8_0 with Dual-Process Split & crash-safe Windows Job Object cleanup), Ed25519-signed in-app updates for NSIS/MSI installs, and clean formatted Markdown release notes inside About Nassila.',
+    summaryAr:
+      'بيئة ذكاء محلي مُدارة بنقرة واحدة (تنزيل قابل للاستئناف لمحرك llama.cpp وسند 7B DKL-5.6G وEmbeddingGemma مع فصل عمليات يمنع تعارض ذاكرة VRAM وتنظيف تلقائي عند الإغلاق)، وتحديثات موقّعة داخل التطبيق لنسخ NSIS وMSI، وعرض منسّق لملخص الإصدارات بصيغة Markdown.',
+  },
+  {
+    version: '3.0.2',
+    codenameEn: 'Native Intelligence Wiring & Codebase Hardening',
+    codenameAr: 'ربط الذكاء الأصيل وتحصين الشفرة',
+    status: 'shipped',
+    summaryEn:
+      'Wired vendored Rust maktab-cite (DocumentIr, exact UTF-16 spans, live outline) and optional local EmbeddingGemma retrieval end-to-end, trimmed 8,000+ redundant lines of code and 221 unused i18n keys, and shipped 6 accuracy fixes from a live 8-manuscript EN/AR audit.',
+    summaryAr:
+      'ربط مكتبة maktab-cite الأصلية في Rust والاسترجاع الدلالي المحلي لـ EmbeddingGemma بالكامل، وتقليص أكثر من 8,000 سطر زائد و221 مفتاح ترجمة غير مستخدم، مع 6 إصلاحات دقة مستخلصة من تدقيق حي لثماني مخطوطات عربية وإنجليزية.',
+  },
   {
     version: '3.0.1',
     codenameEn: 'Native Stability & Audit Accuracy',

@@ -14,7 +14,7 @@ Agents often open **one** folder. Treat these as one product surface:
 
 | Repo | Local path | Role |
 |------|------------|------|
-| **Nassila** | `E:\Cursor Projects\Nassila` | Electron app (engine + UI) |
+| **Nassila** | `E:\Cursor Projects\Nassila` | Native Windows Tauri v2 + Rust desktop app (engine + UI) |
 | **NassilaT** | `E:\Cursor Projects\NassilaT` | Sanad training, eval, Hub publish |
 | **nassila-web** (this repo) | `E:\Cursor Projects\nassila-web` | Public site + docs (EN/AR) |
 

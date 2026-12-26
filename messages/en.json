@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Nassila — Verify your references. Ground your claims.",
-    "description": "The last check before you submit — bibliography, registries, and source-backed writing. Desktop app for Windows."
+    "description": "The last check before you submit — native Rust bibliography verification, Arabic & English OCR, and source-backed writing for Windows."
   },
   "nav": {
     "features": "Features",
@@ -14,27 +14,62 @@
   },
   "home": {
     "heroTitle": "Nassila",
+    "heroBadge": "Native Rust · Windows",
     "heroTagline": "Verify your references. Ground your claims.",
-    "heroSubtitle": "The last check before you submit — bibliography, registries, and source-backed writing.",
+    "heroSubtitle": "The last check before you submit — offline bibliography validation, Crossref & PubMed metadata diffs, Arabic & English OCR, and source-backed claim grounding.",
+    "heroFootnote": "Offline-first · Zero accounts · EN & AR RTL · MITNC-1.1",
     "downloadCta": "Download for Windows",
-    "seeHow": "See how it works",
+    "seeHow": "Explore the Ouroboros",
     "tryIt": "Try it — paste a reference",
-    "tryItHint": "Plain-text parser preview (offline, in your browser)",
+    "tryItHint": "Plain-text parser preview (offline, right in your browser)",
     "tryPlaceholder": "Smith J, Doe A. Climate adaptation in coastal cities. Nature. 2020;586(7829):123-128. doi:10.1038/s41586-020-1234-5",
     "parsedFields": "Parsed fields",
     "noParse": "Could not parse — try a DOI or Vancouver-style journal line",
-    "loopTitle": "The Ouroboros loop",
-    "loopSubtitle": "One connected manuscript workflow — not seven disconnected tools.",
+    "loopTitle": "The Ouroboros of Seven Brothers",
+    "loopSubtitle": "Seven specialized crafts joined in one unbroken scholarly loop — never seven disconnected tools.",
     "featuresTitle": "Built for submission day",
-    "featuresSubtitle": "A quality pass on citations you already have — not a reference manager replacement."
+    "featuresSubtitle": "A quiet, rigorous quality pass on citations you already have — not a reference manager replacement."
+  },
+  "brothers": {
+    "friezeTitle": "Sanad and his six brothers",
+    "friezeSubtitle": "Each brother owns one link in the chain from your draft to the primary source — woven into one single manuscript workflow.",
+    "readGlossary": "Read the full Workers glossary →",
+    "maktab": {
+      "stage": "Ingest",
+      "desc": "Opens DOCX, digital PDFs, and scanned Arabic or English pages natively in Rust via maktab-core and Waraqa OCR."
+    },
+    "masdar": {
+      "stage": "Sources",
+      "desc": "Gathers cited full-text sources from open-access registries or by scanning your local PDF folder."
+    },
+    "raqim": {
+      "stage": "Records",
+      "desc": "Verifies every row against Crossref, PubMed, and OpenAlex, merges duplicates, and formats thousands of CSL styles."
+    },
+    "tasnif": {
+      "stage": "Risk",
+      "desc": "Flags predatory journals, metadata anomalies, and submission risks before reviewers ever see them."
+    },
+    "shahid": {
+      "stage": "Evidence",
+      "desc": "Extracts structured proof directly from tables and figures inside your cited documents."
+    },
+    "sanad": {
+      "stage": "Grounding",
+      "desc": "Compares every quantitative and factual claim in your draft against the cited source excerpt — locally in English and Arabic."
+    },
+    "sharh": {
+      "stage": "Explain",
+      "desc": "Summarizes mismatches, missing links, and next fixes in plain words so your next revision starts clean."
+    }
   },
   "loop": {
     "upload": "Upload manuscript",
-    "uploadDesc": "DOCX, PDF, or paste text — extract structure and in-text citations.",
+    "uploadDesc": "DOCX, PDF, or paste text — extract structure and in-text citations natively in Rust.",
     "sources": "Cited sources",
     "sourcesDesc": "Attach PDFs or resolve via Crossref, PubMed, and OpenAlex.",
     "audit": "Audit",
-    "auditDesc": "L1/L2 registry verify plus Sanad passage grounding with a local LLM.",
+    "auditDesc": "L1/L2 registry verify plus bilingual Sanad 7B grounding with one-click managed local AI.",
     "explain": "Explain",
     "explainDesc": "Mismatch cards and risk flags with jump-to-row clarity.",
     "export": "Export",
@@ -42,69 +77,80 @@
   },
   "features": {
     "title": "Features",
+    "readGuide": "Read the How-To guide →",
     "import": {
-      "title": "Import or paste",
-      "body": "BibTeX, RIS, CSL-JSON, plain text, DOCX/PDF reference sections, or exports from Zotero, Mendeley, and EndNote."
+      "title": "Native Rust DOCX, PDF & Waraqa OCR",
+      "body": "Ingest BibTeX, RIS, CSL-JSON, Word manuscripts, digital PDFs, or scanned Arabic & English pages via bundled maktab-core and Apache-2.0 Waraqa OCR."
     },
     "validate": {
-      "title": "Validate offline",
-      "body": "CSL validation, autocorrect for DOI formats, capitalization, and page ranges — no network required."
+      "title": "Offline validation & autocorrect",
+      "body": "CSL validation, DOI canonicalization, Vancouver page-range normalization, and citation-key cleanup — completely offline."
     },
     "verify": {
-      "title": "Verify L1 + L2",
-      "body": "Resolve each row to Crossref, PubMed, or OpenAlex, then compare your metadata to the canonical record. Up to 200 rows per run."
+      "title": "Verify L1 + L2 against registries",
+      "body": "Resolve each reference to Crossref, PubMed, or OpenAlex through an SSRF-hardened Rust proxy, then inspect canonical metadata diffs."
     },
     "integrity": {
-      "title": "Integrity checks",
-      "body": "Predatory journal flags, duplicate groups with merge, and honest registry mismatch cards."
+      "title": "Predatory screen & deduplication",
+      "body": "Flag suspicious journals against bundled lists, merge duplicate bibliography entries, and audit submission preflight coverage."
     },
     "manuscript": {
-      "title": "Manuscript loop",
-      "body": "Upload a draft, verify cited references, fetch open-access source text where available, and run Sanad grounding — AI-assisted; verify manually."
+      "title": "Zero-setup local Sanad 7B + Embeddings",
+      "body": "One-click managed local AI downloads and runs bilingual Sanad 7B (DKL-5.6G) and EmbeddingGemma on your own machine — zero cloud LLM uploads."
     },
     "export": {
-      "title": "Export anywhere",
-      "body": "APA, IEEE, Vancouver, Chicago, Harvard, MLA, Nature, or any style from the Zotero CSL repository."
+      "title": "Submit-ready CSL export & audit trail",
+      "body": "Export APA, IEEE, Vancouver, Chicago, Harvard, MLA, Nature, or any Zotero CSL style alongside a SHA-256 verifiable provenance trail."
     },
-    "shownIn": "Shown in Nassila v1.8"
+    "shownIn": "Nassila 3.0 Native"
   },
   "download": {
-    "title": "Download",
-    "subtitle": "Windows installer from GitHub Releases. Editing and validation work offline.",
+    "title": "Download Nassila",
+    "subtitle": "Native Windows desktop app (Tauri v2 + Rust). Editing, validation, and local AI run on your machine with zero accounts.",
     "latest": "Latest release",
+    "recommended": "Recommended",
+    "tierNsisTitle": "Windows Installer",
+    "tierNsisBody": "Fast per-user setup with Start Menu shortcut and signed in-app auto-updates.",
+    "tierNsisCta": "Download Setup (.exe)",
+    "tierMsiTitle": "Enterprise MSI",
+    "tierMsiBody": "Standard Windows Installer package for university labs and managed PCs.",
+    "tierMsiCta": "Download MSI",
+    "tierPortableTitle": "Portable Executable",
+    "tierPortableBody": "Single standalone binary — run from any folder without installation or admin rights.",
+    "tierPortableCta": "Download Portable (.exe)",
     "releaseCodename": "Release codename",
-    "currentCodename": "Raqim Bridge",
+    "currentCodename": "Zero-Setup Local AI & In-App Updates",
     "requirements": "System requirements",
-    "reqOs": "Windows 10 or later (64-bit)",
-    "reqRam": "4 GB RAM minimum; 8 GB recommended for manuscript audit with local LLM",
-    "reqDisk": "~200 MB for the app; additional space for local GGUF models if using Sanad",
-    "install": "Install",
-    "installSteps": "Download the installer, run Nassila Setup, and launch from the Start menu. No account required.",
-    "source": "Source code",
+    "reqOs": "Windows 10 or Windows 11 (64-bit) with WebView2 (preinstalled on modern Windows)",
+    "reqRam": "4 GB RAM for bibliography & verification; 8 GB VRAM (or 16 GB RAM) recommended for local Sanad 7B grounding",
+    "reqDisk": "~35 MB for the app (~10.4 MB installer); optional ~6 GB if you enable managed Sanad 7B + EmbeddingGemma",
+    "install": "Install & automatic updates",
+    "installSteps": "Run Nassila Setup and launch from the Start menu — no account required. Future NSIS and MSI releases download, verify Ed25519 signatures, and install directly inside About Nassila.",
+    "source": "All releases & source",
     "mit": "MITNC-1.1 licensed"
   },
   "privacy": {
     "title": "Privacy",
     "offline": "Offline by default",
-    "offlineBody": "List editing, validation, formatting, and deduplication do not require a network connection.",
+    "offlineBody": "List editing, validation, formatting, deduplication, and native Rust document parsing work completely offline.",
     "network": "When the network is used",
-    "networkBody": "Registry verification, DOI lookup, predatory-list sync, open-access source fetch, and optional LLM calls run only when you trigger those actions.",
-    "local": "Local LLM",
-    "localBody": "Sanad grounding talks to the llama.cpp desktop app or another endpoint you configure — not a cloud default."
+    "networkBody": "Registry verification, DOI lookup, open-access source fetch, optional OCR/AI model downloads, and update checks run only when you explicitly request them.",
+    "local": "Local AI on 127.0.0.1",
+    "localBody": "Sanad 7B and EmbeddingGemma run locally on loopback ports managed by Nassila — your manuscript prose is never uploaded to a cloud LLM by default."
   },
   "about": {
     "title": "About Nassila",
-    "sanad": "The name Nassila is coined, inspired by a sanad (سند): a clear chain from what you write to where it came from.",
-    "notRm": "Nassila is not a full reference manager. It is a quality pass before submission: validate, verify, dedupe, flag predatory journals, export.",
-    "ai": "AI-assisted — never \"AI writes your citations.\" Deterministic layers decide where schemas and registries are authoritative."
+    "sanad": "The name Nassila is coined, inspired by a sanad (سند): a clear, unbroken chain from what you write to where it came from.",
+    "notRm": "Nassila is not a full reference manager. It is the quiet quality desk before submission: parse, verify, ground, deduplicate, flag predatory journals, and export.",
+    "ai": "AI-assisted — never \"AI writes your citations.\" Deterministic Rust and registry schemas decide wherever ground truth exists."
   },
   "changelog": {
     "title": "Changelog",
-    "subtitle": "Notable releases of the desktop app, with worker-themed codenames where applicable."
+    "subtitle": "Notable releases of Nassila Desktop — from v1.x through 3.0 Native Rust."
   },
   "docs": {
     "title": "Documentation",
-    "indexIntro": "Exhaustive user-facing reference for Nassila — bibliography workflows, manuscript audit, Sanad setup, verification tiers, and roadmap.",
+    "indexIntro": "Complete user-facing reference for Nassila 3.0 — manuscript auditing, bibliography studio, managed local Sanad 7B setup, verification tiers, and roadmap.",
     "sectionStartHere": "Start here",
     "sectionGuides": "Guides",
     "sectionManuscript": "Manuscript",
@@ -114,7 +160,7 @@
     "changelogLink": "Release history:",
     "changelogLinkLabel": "Changelog",
     "releaseTrainTitle": "Release train",
-    "releaseTrainIntro": "Nassila ships on a versioned schedule with worker-themed codenames. App version (e.g. 1.1.2) is separate from Sanad checkpoint labels (S12, S14).",
+    "releaseTrainIntro": "Nassila ships on a versioned train named after its Ouroboros workers. Desktop app versions (e.g. 3.0.3) are tracked separately from Sanad model releases (FT-7L).",
     "currentRelease": "Current release",
     "plannedReleases": "Planned next",
     "releaseTrainDetail": "Full roadmap and shipped notes:",
@@ -123,7 +169,7 @@
   "footer": {
     "tagline": "Verify your references. Ground your claims.",
     "license": "MITNC-1.1 License",
-    "training": "Local models documented in Docs"
+    "training": "Bilingual Sanad 7B & local models documented in Docs"
   },
   "parse": {
     "type": "Type",

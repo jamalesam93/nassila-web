@@ -4,7 +4,6 @@ import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import { LocaleSwitcher } from './locale-switcher'
 import { ThemeToggle } from './theme-toggle'
-import { RELEASES_LATEST } from '@/lib/github-release'
 import { useState, useCallback, useEffect } from 'react'
 
 export function SiteHeader() {
@@ -71,12 +70,12 @@ export function SiteHeader() {
             )}
           </button>
 
-          <a
-            href={RELEASES_LATEST}
+          <Link
+            href="/download"
             className="hidden rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-block"
           >
             {t('download')}
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -97,13 +96,13 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={RELEASES_LATEST}
+            <Link
+              href="/download"
               className="rounded-md bg-primary px-3 py-2 text-center text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               onClick={closeMenu}
             >
               {t('download')}
-            </a>
+            </Link>
           </div>
         </nav>
       )}

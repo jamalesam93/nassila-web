@@ -1,31 +1,56 @@
 @import "../lib/tokens.css";
 
-/* Ouroboros orbit — purposeful motion; disabled via prefers-reduced-motion in tokens.css */
-@keyframes ouroboros-dash-flow {
-  to {
-    stroke-dashoffset: -480;
+/* Purposeful editorial ink animations — automatically silenced under prefers-reduced-motion */
+@keyframes ink-thread-flow {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -320;
+    opacity: 0;
   }
 }
 
-@keyframes ouroboros-pulse-ring {
+@keyframes medallion-breath {
   0%,
   100% {
-    opacity: 0.28;
+    transform: scale(1);
+    opacity: 0.85;
   }
   50% {
-    opacity: 0.12;
+    transform: scale(1.1);
+    opacity: 0.35;
   }
 }
 
-.ouroboros-orbit-track {
-  stroke-dasharray: 6 10;
+.hero-ink-pulse {
+  stroke-dasharray: 56 264;
+  animation: ink-thread-flow 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.ouroboros-orbit-flow {
-  stroke-dasharray: 40 440;
-  animation: ouroboros-dash-flow 16s linear infinite;
+.medallion-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: medallion-breath 2.8s ease-in-out infinite;
 }
 
-.ouroboros-pulse {
-  animation: ouroboros-pulse-ring 2.5s ease-in-out infinite;
+/* Seamless Light/Dark artwork crossfade helpers */
+.art-light-only {
+  opacity: 1;
+}
+.art-dark-only {
+  opacity: 0;
+}
+.dark .art-light-only {
+  opacity: 0;
+}
+.dark .art-dark-only {
+  opacity: 1;
 }
